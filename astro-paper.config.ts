@@ -12,7 +12,7 @@ export default defineAstroPaperConfig({
     timezone: "America/Chicago",
     dir: "ltr",
     blurb:
-      "Hi, I'm Rafa — senior platform engineer at Trimble. I write about homelab builds, cloud-native tooling, and side projects.",
+      "Hi, I'm Rafa — Senior Platform Engineer at Trimble. I write about homelab builds, cloud-native tooling, and side projects.",
   },
   posts: {
     perPage: 5,
