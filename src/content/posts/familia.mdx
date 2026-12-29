@@ -1,0 +1,59 @@
+---
+title: "From Trentino to Santa Teresa with LLMs"
+description: "a painted family tree"
+pubDatetime: 2026-12-29T22:12:06-05:00
+tags:
+  - development
+---
+
+## Claude & Astra -> Family Tree
+
+During the Christmas break I found myself thinking of tasks that required tons of research. The kind of work a powerful large language model could actually help with.
+
+I have always been curious where my family came from. I knew the place my Italian ancestors came from, and I had been there in person. Trento.
+
+It was always a little daunting how much research it would take to find the information, cross reference it, and check whether a source actually held up. Parish books, immigrant lists, certificates, stories from home. Easy to get lost. Easy to mix two people with the same name.
+
+My goal was a beautiful hand painted interactive family tree, where each leaf had information about that person. I also wanted an interactive film showing the full trajectory from Italy to Brazil, and the hurdles they had to endure. Lastly, anyone should be able to search a family member and see the people they are immediately related to.
+
+## The research
+
+I used Claude and Astra for the heavy lifting. The rule I cared about most was simple: only put something on the tree if a document, a cited record, or the family said so. If two sources disagreed, show both. If nothing was found, say that too.
+
+That part mattered more than the painting.
+
+Opus on high or extra high still needed a push. I had to insist at least 2 to 4 rounds before it got creative on sources and actually drilled down on each person and any descendants. Astra and Grok were better about researching living relatives.
+
+## The tree
+
+The tree is live at [familia.rafaelbroseghini.com](https://familia.rafaelbroseghini.com). It is painted like a landscape, from the Alps down to the coffee country. Each person is a leaf. Tap a leaf and you get the facts and the source.
+
+![The painted Broseghini family tree, from the Alps to the coffee fields](/img/familia-arvore.jpg)
+
+*Família Broseghini, from Trentino to Santa Teresa*
+
+The menu lets you watch the family grow generation by generation, read the history from 1687 until today, and open the film of the 1875 voyage.
+
+![The family tree with the menu open, showing Ver crescer, História, and Filme](/img/familia-menu.jpg)
+
+*Ver crescer, História, and the film*
+
+## The voyage
+
+The film is at [familia.rafaelbroseghini.com/viagem](https://familia.rafaelbroseghini.com/viagem/). It follows the family from Trentino, across the ocean, and into Espírito Santo. You can jump through the chapters, see who traveled, and follow the crossing on a painted map.
+
+![Opening screen of the 1875 voyage film, with chapter thumbnails and portraits of the six travelers](/img/familia-viagem.jpg)
+
+*A viagem dos Broseghini*
+
+![The ocean chapter of the voyage film, with a painted map from Le Havre to Rio de Janeiro](/img/familia-oceano.jpg)
+
+*Oceano, 17 de abril a 9 de maio de 1875*
+
+## Search
+
+The last piece was search. Tap the magnifying glass, type a name, and the tree shows that person and the relatives immediately around them. Pretty useful when the same first names show up in every generation :)
+
+It was pretty cool to watch a Christmas idea turn into something the family can actually open and click around.
+
+Go take a look: [familia.rafaelbroseghini.com](https://familia.rafaelbroseghini.com)
