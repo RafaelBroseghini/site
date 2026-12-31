@@ -1,0 +1,367 @@
+.hero-grid {
+  position: relative;
+  display: block;
+}
+
+.hero-grid.is-expanded .hero-lanyard {
+  display: none;
+}
+
+.hero-main {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  padding-top: 2.75rem;
+}
+
+/* On wide desktop, hang the lanyard cleanly to the right off the navbar path. */
+.hero-lanyard {
+  position: absolute;
+  top: -5.0625rem;
+  left: 50%;
+  z-index: 5;
+  width: 100vw;
+  height: 40rem;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Invisible layout anchor used solely to align the 3D lanyard horizontally. */
+.hero-lanyard-anchor {
+  position: absolute;
+  top: 0;
+  left: min(
+    calc(50% + 24rem + clamp(0.75rem, 2.5vw, 2.5rem)),
+    calc(100vw - 14.5rem)
+  );
+  width: 13.75rem;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The stage fills the viewport-wide lanyard band so the badge can swing freely. */
+.hero-lanyard-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-name {
+  font-size: clamp(2.25rem, 5.2vw, 3.35rem);
+  line-height: 1.08;
+}
+
+.hero-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.9rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hero-role span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.hero-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.hero-role .hero-company-mark {
+  display: inline-flex;
+  align-items: center;
+  color: #0063a3;
+}
+
+[data-theme="dark"] .hero-role .hero-company-mark {
+  color: #4ea8e8;
+}
+
+.hero-company-mark svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+.hero-blurb {
+  max-width: 42rem;
+  margin-top: 1.1rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.hero-craft {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.hero-craft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.hero-craft-kicker {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-craft-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 1.9rem;
+  padding: 0 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.hero-craft-toggle[hidden] {
+  display: none;
+}
+
+.hero-craft-toggle:hover,
+.hero-craft-toggle:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.hero-craft-toggle:hover {
+  rotate: 6deg;
+}
+
+.hero-craft-toggle.is-open {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+}
+
+.hero-craft-toggle.is-open:hover,
+.hero-craft-toggle.is-open:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-craft-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-craft-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: hero-craft-pulse 2.2s ease-out infinite;
+}
+
+@keyframes hero-craft-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+.hero-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-skill-row[hidden] {
+  display: none;
+}
+
+.hero-grid.is-expanded .hero-main {
+  gap: 1.5rem;
+}
+
+.hero-grid.is-expanded .hero-craft {
+  gap: 0;
+  padding-top: 1rem;
+}
+
+.hero-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 18%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 0.4rem 0.72rem 0.4rem 0.55rem;
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.hero-skill-chip svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: var(--accent);
+}
+
+.hero-skill-chip svg.is-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-skill-chip:hover,
+.hero-skill-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  rotate: 6deg;
+}
+
+.hero-skill-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+}
+
+.hero-peek-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+button.hero-peek-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-peek-action svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.hero-peek-action {
+  justify-self: start;
+  cursor: pointer;
+}
+
+button.hero-peek-action[hidden] {
+  display: none;
+}
+
+.hero-peek-action[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.peek-body.hero-body {
+  width: min(74rem, calc(100vw - 2rem));
+  margin-left: 50%;
+  translate: -50% 0;
+  margin-top: 1.75rem;
+  animation: hero-body-reveal 300ms ease-out;
+}
+
+.hero-body .peek-loading {
+  min-height: 60vh;
+  color: var(--muted-foreground);
+}
+
+@keyframes hero-body-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1199px) {
+  .hero-main {
+    gap: 2rem;
+    padding-top: 2.25rem;
+  }
+
+  .hero-lanyard {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    translate: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 22rem;
+    margin-top: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px solid var(--border);
+    pointer-events: auto;
+  }
+
+  .hero-lanyard-anchor {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 11.5rem;
+  }
+
+  .hero-lanyard-stage {
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 30rem;
+    translate: -50% 0;
+  }
+}
