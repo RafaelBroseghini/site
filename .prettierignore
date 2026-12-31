@@ -3,6 +3,7 @@
 
 # Except these files & folders
 !/src
+!/tests
 !/public
 !/.github
 !tsconfig.json
@@ -15,3 +16,6 @@
 
 # Ignore MDX files
 *.mdx
+# Vendored from React Bits
+src/components/react/lanyard/Lanyard.tsx
+src/components/react/lanyard/LICENSE.md

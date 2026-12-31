@@ -1,5 +1,5 @@
 ---
-title: "git & ntfy"
+title: "Getting a phone alert when a webpage changes"
 description: "Tracking third-party content changes with git scraping and ntfy.sh"
 pubDatetime: 2025-12-20T00:00:00-06:00
 tags:
@@ -24,7 +24,7 @@ Simon's post does a great job explaining the git scraping pattern. You commit ch
 
 Git solved the tracking problem, but I wanted to know *when* and *what* changed without manually checking the repo. GitHub's watch feature works at the repository level, which is too broad. 
 
-![GitHub Watch](/img/ghwatch.png)
+![GitHub Watch](../../assets/images/posts/ghwatch.png)
 
 *GitHub Watch*
 
@@ -97,7 +97,7 @@ jobs:
 
 Pretty cool! now whenever there are any changes to the content I'm watching, I get a push notification and can see the markdown diff right in the notification event history:
 
-![Notifications History](/img/notification.png)
+![Notifications History](../../assets/images/posts/notification.png)
 
 *Notifications History*
 

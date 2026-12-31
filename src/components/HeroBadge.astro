@@ -1,0 +1,50 @@
+---
+type Props = {
+  name: string;
+  role: string;
+  company: string;
+};
+
+const { name, role, company } = Astro.props;
+---
+
+<div
+  class="hero-lanyard"
+  data-hero-lanyard
+  data-name={name}
+  data-role={role}
+  data-company={company}
+  aria-hidden="true"
+>
+  <div class="hero-lanyard-anchor" data-lanyard-anchor></div>
+  <div class="hero-lanyard-stage" data-lanyard-stage></div>
+</div>
+
+<script>
+  function initHeroLanyard() {
+    document
+      .querySelectorAll<HTMLElement>("[data-hero-lanyard]")
+      .forEach(slot => {
+        if (slot.dataset.lanyardBound === "1") return;
+        slot.dataset.lanyardBound = "1";
+
+        const stage = slot.querySelector<HTMLElement>("[data-lanyard-stage]");
+        if (!stage) return;
+
+        const info = {
+          name: slot.dataset.name ?? "",
+          role: slot.dataset.role ?? "",
+          company: slot.dataset.company ?? "",
+        };
+
+        void import("@/scripts/mountLanyard").then(m => {
+          if (slot.isConnected) {
+            void m.mountHeroLanyard(slot, stage, info);
+          }
+        });
+      });
+  }
+
+  initHeroLanyard();
+  document.addEventListener("astro:page-load", initHeroLanyard);
+</script>

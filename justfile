@@ -42,3 +42,13 @@ format:
 
 format-check:
     npm run format:check
+
+# Tests
+test-unit:
+    npm run test:unit
+
+test-e2e:
+    npm run test:e2e
+
+test:
+    npm test

@@ -1,0 +1,93 @@
+---
+import {
+  ARGO,
+  CI,
+  KUBERNETES,
+  PEOPLE_ICON,
+  glyphs,
+  nodes,
+  type ArtifactKind,
+} from "@/data/nodes";
+import "@/styles/peek.css";
+
+const steps: {
+  label: string;
+  icon?: string;
+  status: string;
+  glyph: ArtifactKind;
+}[] = [
+  { label: "Develop", status: "committed", glyph: "commit" },
+  { label: "CI", icon: CI, status: "running checks", glyph: "checks" },
+  { label: "Deploy", icon: ARGO, status: "deploying to prod", glyph: "sync" },
+  { label: "Run", icon: KUBERNETES, status: "rolling out", glyph: "pods" },
+  { label: "Users", status: "live for customers", glyph: "pods" },
+];
+
+const HOPS = steps.length - 1;
+const initialLeadAt = 0.3893946290395994;
+const initialOtherAt = 1;
+---
+
+<span
+  class="peek-flow"
+  data-peek-flow
+  style={`--lead:${initialLeadAt};--other:${initialOtherAt}`}
+  aria-hidden="true"
+>
+  <span class="peek-track">
+    <span class="peek-rail">
+      <span class="peek-trail"></span>
+      <span class="peek-token is-other">
+        <svg viewBox="-9 -9 18 18" class="pipe-glyph" aria-hidden="true">
+          <path data-other-glyph d={glyphs.pods}></path>
+        </svg>
+      </span>
+      <span class="peek-token">
+        <svg viewBox="-9 -9 18 18" class="pipe-glyph" aria-hidden="true">
+          <path data-lead-glyph d={glyphs.sync}></path>
+        </svg>
+      </span>
+    </span>
+    {
+      steps.map((step, i) => (
+        <span
+          class:list={["peek-node", { "is-lit": i === HOPS }]}
+          data-peek-node
+        >
+          <span class="pipe-circle">
+            {i === HOPS ? (
+              <svg viewBox="0 0 24 24" class="pipe-stroke" aria-hidden="true">
+                <path d={PEOPLE_ICON} />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  id={step.icon ? `peek-ico-${step.icon}` : undefined}
+                  fill="currentColor"
+                  data-dev-icon={i === 0 ? "" : undefined}
+                  d={nodes[step.icon ?? "go"].path}
+                />
+              </svg>
+            )}
+          </span>
+          <span class="peek-label">{step.label}</span>
+        </span>
+      ))
+    }
+  </span>
+  <span class="peek-status">
+    <svg viewBox="-9 -9 18 18" class="pipe-glyph" aria-hidden="true">
+      <path data-status-glyph d={glyphs.sync}></path>
+    </svg>
+    <code data-status-sha>3f9a1c2</code>
+    <span class="peek-message" data-status-msg>fix token refresh</span>
+    <span data-status-text>→ deploying to prod</span>
+  </span>
+</span>
+
+<script>
+  import { initPipelinePeeks } from "@/scripts/pipelinePeek";
+
+  initPipelinePeeks();
+  document.addEventListener("astro:page-load", initPipelinePeeks);
+</script>

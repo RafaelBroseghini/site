@@ -21,6 +21,10 @@ interface SiteConfig {
   googleVerification?: string;
   /** Short intro shown on the home page hero */
   blurb?: string;
+  /** Name shown on the home page and in the footer */
+  displayName: string;
+  role: string;
+  company: string;
 }
 
 interface PostsConfig {
@@ -115,6 +119,9 @@ type ResolvedSiteConfig = Required<
     | "timezone"
     | "dir"
     | "ogImage"
+    | "displayName"
+    | "role"
+    | "company"
   >
 > &
   Pick<SiteConfig, "profile" | "googleVerification" | "blurb">;

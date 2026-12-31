@@ -1,0 +1,1606 @@
+.pipe,
+.peek {
+  --pipe-line: color-mix(
+    in srgb,
+    var(--muted-foreground) 32%,
+    var(--background)
+  );
+  --hue: var(--accent);
+  --h0: #0b7fc0;
+  --h1: #d9622b;
+  --h2: #2a9d74;
+  --h3: #8a5cd6;
+  --h4: #c2407a;
+  --h5: #0f8f8c;
+  --warn: #c27c0e;
+  --crit: #d63b3b;
+}
+
+[data-theme="dark"] :is(.pipe, .peek) {
+  --pipe-line: color-mix(
+    in srgb,
+    var(--muted-foreground) 38%,
+    var(--background)
+  );
+  --h0: #5cb8f0;
+  --h1: #ff8a4c;
+  --h2: #5fd3a6;
+  --h3: #b69cff;
+  --h4: #f58bb8;
+  --h5: #4fd6d2;
+  --warn: #f5b942;
+  --crit: #ff6b6b;
+}
+
+.pipe .hue-0 {
+  --hue: var(--h0);
+}
+.pipe .hue-1 {
+  --hue: var(--h1);
+}
+.pipe .hue-2 {
+  --hue: var(--h2);
+}
+.pipe .hue-3 {
+  --hue: var(--h3);
+}
+.pipe .hue-4 {
+  --hue: var(--h4);
+}
+.pipe .hue-5 {
+  --hue: var(--h5);
+}
+
+.pipe ul,
+.pipe ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipe button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pipe code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+}
+
+.pipe-glyph {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  fill: var(--hue);
+  stroke: var(--hue);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pipe-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  min-height: 2.25rem;
+}
+
+.pipe-push {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.pipe-push:hover {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.pipe-push svg,
+.pipe-toggle svg,
+.pipe-detail-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipe-feed {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pipe .pipe-recent {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+
+.pipe-stats {
+  display: flex;
+  flex: none;
+  gap: 0.9rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipe-stats strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.pipe-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pipe-volume {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--pipe-line);
+  border-radius: 999px;
+}
+
+.pipe-volume button {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.pipe-volume button:hover {
+  color: var(--foreground);
+}
+
+.pipe-volume button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pipe-volume button[data-mode="planet"][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit);
+}
+
+.pipe-sha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  animation: pipe-in 400ms ease-out;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.pipe-sha:hover {
+  color: var(--foreground);
+}
+
+.pipe-sha[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--hue) 16%, transparent);
+  color: var(--foreground);
+}
+
+.pipe-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+}
+
+.pipe-toggle:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+}
+
+/* Frame around the interactive stage */
+.pipe-canvas {
+  position: relative;
+  padding: 1.15rem 1rem 0.9rem;
+  border: 1px solid
+    color-mix(in srgb, var(--muted-foreground) 20%, var(--background));
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--surface) 45%, var(--background));
+}
+
+/* Panels inside the stage scale with it; --units is the layout width. */
+.pipe-stage {
+  --u: calc(100cqw / var(--units));
+  --pipe-node: min(2.5rem, calc(var(--u) * 42));
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+
+.pipe-stage.is-vertical {
+  --pipe-node: 2.5rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.pipe-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pipe-group {
+  fill: var(--foreground);
+  font-family: var(--font-display), monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+}
+
+.pipe-edge {
+  fill: none;
+  stroke: var(--pipe-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke 200ms ease,
+    opacity 200ms ease;
+}
+
+.has-focus .pipe-edge {
+  opacity: 0.35;
+}
+
+.has-focus .pipe-edge.is-on {
+  opacity: 1;
+  stroke: var(--hue);
+  stroke-width: 2;
+}
+
+.has-focus .pipe-edge.is-ahead {
+  stroke-dasharray: 4 6;
+  opacity: 0.7;
+}
+
+.pipe-trail {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.pipe-tokens {
+  pointer-events: none;
+}
+
+.pipe-token {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 200ms ease;
+}
+
+.pipe-token.is-docked {
+  opacity: 0;
+}
+
+.pipe-token-hit {
+  fill: transparent;
+}
+
+.pipe-token-halo {
+  fill: color-mix(in srgb, var(--hue) 18%, var(--background));
+  transition: r 200ms ease;
+}
+
+.pipe-token:hover .pipe-token-halo,
+.pipe-token.is-picked .pipe-token-halo {
+  r: 14px;
+  stroke: var(--hue);
+  stroke-width: 1.25;
+}
+
+.pipe-token-glyph {
+  fill: var(--hue);
+  stroke: var(--hue);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pipe-token-label {
+  fill: var(--foreground);
+  stroke: var(--background);
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  text-anchor: middle;
+  transition: opacity 200ms ease;
+}
+
+.pipe-token-label.is-hidden {
+  opacity: 0;
+}
+
+.is-vertical .pipe-token-label {
+  transform: translate(18px, 21px);
+  text-anchor: start;
+}
+
+.is-vertical .pipe-token-label.is-flipped {
+  transform: translate(-18px, 21px);
+  text-anchor: end;
+}
+
+.has-focus .pipe-token:not(.is-picked, .is-docked) {
+  opacity: 0.3;
+}
+
+.has-focus .pipe-trail:not(.is-picked) {
+  opacity: 0.15;
+}
+
+.is-high .pipe-edge {
+  stroke-width: 2;
+}
+
+.is-high .pipe-token:not(.is-picked) .pipe-token-body {
+  transform: scale(0.62);
+}
+
+.is-high .pipe-token:not(.is-picked) .pipe-token-halo {
+  fill: color-mix(in srgb, var(--hue) 30%, var(--background));
+}
+
+.is-high .pipe-token:not(.is-picked, :hover) .pipe-token-label {
+  display: none;
+}
+
+.is-high .pipe-token:not(.is-picked) .pipe-token-hit {
+  r: 9px;
+}
+
+.is-high .pipe-trail {
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+.pipe-nodes li {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.pipe-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pipe-node);
+  height: var(--pipe-node);
+  translate: -50% -50%;
+  border-radius: 50%;
+  color: var(--foreground);
+  transition: opacity 200ms ease;
+}
+
+.pipe-node.is-dim .pipe-circle svg,
+.pipe-node.is-dim .pipe-label {
+  opacity: 0.3;
+}
+
+.pipe-stage:not(.is-vertical) .pipe-label {
+  font-size: min(0.82rem, calc(var(--u) * 14));
+}
+
+.pipe-label small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.pipe-node.is-dim .pipe-circle {
+  border-color: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+}
+
+.pipe-node.is-dim.is-busy .pipe-circle {
+  box-shadow: none;
+}
+
+.pipe-node.is-dim .pipe-circle::after {
+  display: none;
+}
+
+.pipe-zone {
+  fill: color-mix(in srgb, var(--foreground) 2.4%, transparent);
+  stroke: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+  stroke-width: 1;
+}
+
+[data-theme="dark"] .pipe-zone {
+  fill: color-mix(in srgb, var(--foreground) 3.2%, transparent);
+  stroke: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+}
+
+.pipe-gate-title {
+  fill: var(--h2);
+}
+
+.pipe-gate-line {
+  stroke: color-mix(in srgb, var(--h2) 48%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.pipe-rule {
+  stroke: var(--pipe-line);
+  stroke-width: 1;
+}
+
+.pipe-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent),
+    0 2px 8px rgb(0 0 0 / 0.06);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 300ms ease;
+}
+
+[data-theme="dark"] .pipe-circle {
+  border-color: color-mix(in srgb, var(--muted-foreground) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 4px 14px rgb(0 0 0 / 0.42);
+}
+
+.pipe-stage .pipe-node.is-policy {
+  --pipe-node: min(2.85rem, calc(var(--u) * 48));
+}
+
+.pipe-node.is-policy .pipe-circle {
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--h2) 78%, transparent);
+  background: color-mix(in srgb, var(--h2) 13%, var(--surface));
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--h2) 12%, transparent);
+}
+
+.pipe-node.is-policy .pipe-label {
+  color: var(--h2);
+  font-weight: 600;
+}
+
+.pipe-node.is-policy .pipe-stroke {
+  stroke: var(--h2);
+}
+
+.pipe-circle svg {
+  width: 46%;
+  height: 46%;
+}
+
+.pipe-stroke {
+  stroke-linejoin: round;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.pipe-node:hover .pipe-circle,
+.pipe-node:focus-visible .pipe-circle {
+  rotate: 6deg;
+  border-color: var(--accent);
+}
+
+.pipe-node.is-busy .pipe-circle {
+  border-color: var(--hue);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--hue) 18%, transparent);
+}
+
+.pipe-node.is-busy .pipe-circle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid transparent;
+  border-top-color: var(--hue);
+  border-right-color: var(--hue);
+  border-radius: 50%;
+  animation: pipe-spin 750ms ease-in-out both;
+}
+
+.is-high .pipe-node.is-busy .pipe-circle::after {
+  animation: pipe-turn 900ms linear infinite;
+}
+
+.is-paused .pipe-circle::after {
+  animation-play-state: paused;
+}
+
+.pipe-node.is-pinned .pipe-circle {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--background));
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.pipe-label {
+  position: absolute;
+  padding: 0.06rem 0.32rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--background) 90%, transparent);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pipe-node.is-pinned .pipe-label {
+  color: var(--accent);
+}
+
+.label-below .pipe-label {
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  translate: -50% 0;
+}
+.label-above .pipe-label {
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  translate: -50% 0;
+}
+.label-left .pipe-label {
+  right: calc(100% + 0.4rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+.label-right .pipe-label {
+  left: calc(100% + 0.4rem);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.pipe-node.is-users .pipe-stroke {
+  stroke: var(--foreground);
+}
+
+.pipe-stage .pipe-node:is(.is-team, .is-lang) {
+  --pipe-node: 2.25rem;
+}
+
+.pipe-node.is-team .pipe-circle {
+  border-color: color-mix(in srgb, var(--hue) 60%, transparent);
+  background: color-mix(in srgb, var(--hue) 10%, var(--background));
+}
+
+.pipe-node.is-team .pipe-stroke {
+  stroke: var(--hue);
+}
+
+.pipe-stage .pipe-node:is(.is-team, .is-lang) .pipe-label {
+  font-size: 0.78rem;
+}
+
+.pipe-stage:not(.is-vertical)
+  .pipe-node:not(.is-team, .is-users).label-below
+  .pipe-label {
+  width: max-content;
+  max-width: 5.5rem;
+  white-space: normal;
+  text-align: center;
+}
+
+.is-vertical .pipe-node.label-left .pipe-label {
+  width: max-content;
+  max-width: 6rem;
+  white-space: normal;
+  text-align: right;
+}
+
+.is-vertical .pipe-node.label-right .pipe-label {
+  width: max-content;
+  max-width: 6rem;
+  white-space: normal;
+}
+
+.is-vertical .pipe-node:is(.is-team, .is-lang) .pipe-label {
+  padding: 0 0.1rem;
+  font-size: 0.72rem;
+}
+
+.pipe-stage .pipe-node.is-internet {
+  --pipe-node: calc(var(--u) * 34);
+}
+
+.pipe-stage.is-vertical .pipe-node.is-internet {
+  --pipe-node: calc(var(--u) * 28);
+}
+
+.pipe-node.is-internet .pipe-circle {
+  border: 0;
+  background: color-mix(in srgb, var(--accent) 10%, var(--background));
+}
+
+.pipe-node.is-internet .pipe-circle svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1.1;
+}
+
+.pipe-node.is-internet:hover .pipe-circle,
+.pipe-node.is-internet:focus-visible .pipe-circle,
+.pipe-node.is-internet.is-pinned .pipe-circle {
+  background: color-mix(in srgb, var(--accent) 24%, var(--background));
+}
+
+.pipe-node.is-internet.is-pinned .pipe-circle {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pipe-cluster {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  border: 1px solid
+    color-mix(in srgb, var(--muted-foreground) 30%, var(--background));
+  border-radius: calc(var(--u) * 12);
+  background: color-mix(in srgb, var(--background) 94%, var(--surface));
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.05);
+  font-size: calc(var(--u) * 13);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    opacity 200ms ease,
+    border-color 200ms ease,
+    box-shadow 300ms ease;
+}
+
+[data-theme="dark"] .pipe-cluster {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.32);
+}
+
+.pipe-cluster.is-dim {
+  opacity: 0.35;
+}
+
+.pipe-cluster code {
+  font-size: 0.88em;
+}
+
+.pipe-cluster.is-on,
+.pipe-cluster:hover {
+  border-color: var(--hue);
+}
+
+.pipe-cluster.is-incoming {
+  border-color: var(--hue);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hue) 14%, transparent);
+}
+
+.pipe-cluster.is-pinned {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.is-high .pipe-cluster.is-incoming {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 10%, transparent);
+}
+
+.pipe-cluster-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 7);
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pipe-cluster-head svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+
+.pipe-cluster-head:hover svg {
+  rotate: 6deg;
+}
+
+.pipe-cluster-head strong {
+  font-size: 1.12em;
+  font-weight: 600;
+}
+
+.pipe-cluster.is-pinned strong {
+  color: var(--accent);
+}
+
+.pipe-cluster-status {
+  margin-left: auto;
+  color: var(--h2);
+  font-weight: 500;
+}
+
+.pipe-cluster.is-incoming .pipe-cluster-status {
+  color: var(--hue);
+}
+
+.pipe-pools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.pipe-pool {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 7);
+  background: color-mix(in srgb, var(--muted-foreground) 9%, transparent);
+}
+
+.pipe-pod {
+  height: calc(var(--u) * 13);
+  border-radius: calc(var(--u) * 3);
+  background: var(--hue);
+  animation: pipe-pop 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  transition: opacity 200ms ease;
+}
+
+.pipe-pod.is-empty {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--pipe-line);
+  animation: none;
+}
+
+.pipe-pod.is-other {
+  opacity: 0.25;
+}
+
+.pipe-pod.is-picked {
+  outline: 1.5px solid var(--foreground);
+  outline-offset: 1px;
+}
+
+.is-high .pipe-pod {
+  animation-duration: 300ms;
+}
+
+.pipe-cluster-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.pipe-cluster-foot code.pipe-resource-name {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.pipe-cluster-foot code {
+  color: var(--hue);
+  font-weight: 600;
+}
+
+.is-vertical .pipe-cluster {
+  padding: calc(var(--u) * 9) calc(var(--u) * 12);
+  font-size: calc(var(--u) * 12.5);
+}
+
+.is-vertical .pipe-pool {
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 5);
+}
+
+.is-vertical .pipe-pod {
+  height: calc(var(--u) * 12);
+  border-radius: 2px;
+}
+
+.pipe-resources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.pipe-resource {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  min-width: 0;
+  padding: calc(var(--u) * 5) calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 6);
+  background: color-mix(in srgb, var(--muted-foreground) 9%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.92em;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.pipe-resource svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipe-resource.is-live {
+  background: color-mix(in srgb, var(--hue) 12%, transparent);
+  color: var(--foreground);
+  animation: pipe-pop 500ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.pipe-resource.is-live svg {
+  stroke: var(--hue);
+}
+
+.pipe-resource.is-latest,
+.pipe-resource.is-live:hover {
+  background: color-mix(in srgb, var(--hue) 24%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hue);
+}
+
+.pipe-resource.is-picked {
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
+}
+
+.pipe-resource.is-other {
+  opacity: 0.35;
+}
+
+.pipe-lane path {
+  fill: none;
+  stroke: var(--pipe-line);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+  transition:
+    stroke 200ms ease,
+    opacity 200ms ease;
+}
+
+.pipe-lane.is-dim {
+  opacity: 0.35;
+}
+
+.pipe-lane.is-on path {
+  stroke: var(--accent);
+}
+
+.pipe-request {
+  fill: var(--muted-foreground);
+}
+
+.pipe-request.is-back {
+  fill: var(--hue);
+}
+
+.has-focus .pipe-request {
+  opacity: 0.5;
+}
+
+.pipe-dep {
+  fill: none;
+  stroke: color-mix(in srgb, var(--h2) 45%, var(--background));
+  stroke-width: 1.5;
+  transition:
+    stroke 200ms ease,
+    opacity 200ms ease;
+}
+.pipe-dep.is-dim {
+  opacity: 0.3;
+}
+.pipe-dep.is-on {
+  stroke: var(--h2);
+  stroke-width: 2;
+  opacity: 1;
+}
+.pipe-call {
+  fill: var(--h2);
+}
+.has-focus .pipe-call {
+  opacity: 0.4;
+}
+
+.pipe-detail {
+  margin-top: 1rem;
+}
+
+.pipe-detail.is-open {
+  min-height: 7.5rem;
+}
+
+.pipe-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  min-height: 1.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
+.pipe-detail-head strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.pipe-detail-head code {
+  color: var(--hue);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pipe-detail-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pipe-detail-toggle svg {
+  transition: rotate 160ms ease;
+}
+
+.pipe-detail-toggle[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+
+.pipe-detail-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.65rem;
+  margin: 0;
+}
+
+.pipe-link {
+  flex: none;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.pipe-link:hover,
+.pipe-detail-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.pipe-detail-body {
+  margin-top: 0.9rem;
+}
+
+.pipe :is(.pipe-steps, .pipe-services) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
+.pipe-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.4rem;
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+}
+
+.pipe-steps li:is(.is-done, .is-current) {
+  opacity: 1;
+}
+
+.pipe-steps li.is-current .pipe-step-label {
+  color: var(--accent);
+}
+
+.pipe-steps li:not(.is-done) .pipe-glyph {
+  fill: none;
+}
+
+.pipe-step-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:is(.pipe-steps, .pipe-services) code {
+  grid-column: 2;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.pipe-services button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.4rem;
+  text-align: left;
+}
+
+.pipe-services button:hover .pipe-step-label {
+  color: var(--accent);
+}
+
+.pipe-telemetry {
+  stroke: var(--pipe-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  animation: pipe-flow 1.2s linear infinite;
+}
+
+.pipe-node.alert-warn,
+.pipe-cluster.alert-warn,
+.pipe-alert.is-warn {
+  --level: var(--warn);
+}
+
+.pipe-node.alert-crit,
+.pipe-cluster.alert-crit,
+.pipe-alert.is-crit {
+  --level: var(--crit);
+}
+
+.pipe-node:is(.alert-warn, .alert-crit) .pipe-circle,
+.pipe-cluster:is(.alert-warn, .alert-crit) {
+  border-color: var(--level);
+  animation: pipe-alarm 1.4s ease-out infinite;
+}
+
+.pipe-monitor {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--pipe-line);
+  border-radius: 12px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.pipe-monitor.is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.pipe-monitor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.pipe-monitor-head strong {
+  font-weight: 600;
+}
+
+.pipe-monitor-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+}
+
+.pipe-monitor-tool svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.pipe-health {
+  margin-left: auto;
+  color: var(--h2);
+  font-weight: 600;
+}
+
+.pipe-health.is-firing {
+  color: var(--crit);
+}
+
+.pipe-monitor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.pipe-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.pipe-metric {
+  --hue: var(--h0);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.metric-latency {
+  --hue: var(--h3);
+}
+.metric-errors {
+  --hue: var(--h4);
+}
+.metric-deploys {
+  --hue: var(--h2);
+}
+
+.pipe-metric dt {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.pipe-metric dd {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pipe-metric svg {
+  width: 100%;
+  height: 2.75rem;
+  margin-top: auto;
+}
+
+.pipe-metric polyline {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pipe-metric polygon {
+  fill: color-mix(in srgb, var(--hue) 12%, transparent);
+}
+
+.pipe .pipe-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 6rem;
+}
+
+.pipe-alerts-empty {
+  margin: auto;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+
+.pipe-alert {
+  --level: var(--h2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--level) 12%, transparent);
+  font-size: 0.85rem;
+  text-align: left;
+  animation: pipe-in 300ms ease-out;
+}
+
+.pipe-alert:hover {
+  background: color-mix(in srgb, var(--level) 22%, transparent);
+}
+
+.pipe-alert.is-ok {
+  background: color-mix(in srgb, var(--muted-foreground) 8%, transparent);
+  color: var(--muted-foreground);
+}
+
+.pipe-alert svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: var(--level);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipe-alert span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pipe-alert em {
+  margin-left: auto;
+  color: var(--level);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.pipe-spark {
+  fill: var(--hue);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.is-planet .pipe-edge {
+  stroke: color-mix(in srgb, var(--accent) 45%, var(--background));
+  stroke-width: 3;
+}
+
+.is-planet .pipe-node.is-busy .pipe-circle::after {
+  animation-duration: 250ms;
+}
+
+.is-planet .pipe-node.is-busy .pipe-circle {
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--hue) 45%, transparent);
+}
+
+.is-planet .pipe-telemetry {
+  stroke: var(--accent);
+  animation-duration: 0.15s;
+}
+
+.is-planet .pipe-pod,
+.is-planet .pipe-resource.is-live,
+.is-planet .pipe-alert {
+  animation: none;
+}
+
+.is-planet .pipe-cluster {
+  transition: none;
+}
+
+.is-planet :is(.alert-warn, .alert-crit),
+.is-planet :is(.alert-warn, .alert-crit) .pipe-circle {
+  animation-duration: 0.4s;
+}
+
+.is-paused .pipe-telemetry,
+.is-paused :is(.alert-warn, .alert-crit),
+.is-paused .pipe-circle {
+  animation-play-state: paused;
+}
+
+.is-planet .pipe-edge:not(.is-on) {
+  stroke-dasharray: 10 6;
+  animation: pipe-rush 0.12s linear infinite;
+}
+
+.is-planet .pipe-lane path {
+  stroke: var(--accent);
+  animation: pipe-flow 0.1s linear infinite;
+}
+
+.is-planet .pipe-lane path.is-out {
+  animation-direction: reverse;
+}
+
+.is-planet.is-paused :is(.pipe-edge, .pipe-lane path) {
+  animation-play-state: paused;
+}
+
+.pipe-signals-tabs {
+  display: flex;
+  gap: 1.1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pipe-line);
+  font-size: 0.85rem;
+}
+.pipe-signals-tabs button {
+  margin-bottom: -1px;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.pipe-signals-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--foreground);
+  color: var(--foreground);
+}
+.pipe-obs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 13rem;
+  font-size: 0.8rem;
+}
+.pipe-obs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  color: var(--muted-foreground);
+}
+.pipe-obs-bar strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.pipe-obs-bar button:not(.pipe-link) {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--pipe-line);
+  border-radius: 4px;
+}
+.pipe-obs-bar button[aria-pressed="true"] {
+  border-color: var(--muted-foreground);
+  color: var(--foreground);
+}
+.pipe-obs-bar .pipe-link {
+  font-size: 0.8rem;
+}
+.pipe .pipe-obs ol {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.pipe .pipe-logs {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+.pipe-logs li {
+  display: flex;
+  gap: 0.7rem;
+  white-space: nowrap;
+}
+.pipe-logs time,
+.pipe-log-src {
+  color: var(--muted-foreground);
+}
+.pipe-logs b {
+  flex: none;
+  width: 3rem;
+  color: var(--h0);
+  font-weight: 500;
+}
+.pipe-logs .is-warn b {
+  color: var(--warn);
+}
+.pipe-logs .is-error b,
+.pipe-logs .is-error .pipe-log-text {
+  color: var(--crit);
+}
+.pipe-log-src {
+  flex: none;
+  width: 10.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pipe-log-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pipe-logs button {
+  color: var(--accent);
+}
+.pipe-logs button:hover {
+  text-decoration: underline;
+}
+.pipe-traces button,
+.pipe-spans li {
+  --hue: var(--h0);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 3.6rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  color: var(--muted-foreground);
+  text-align: left;
+}
+.pipe-traces button:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
+}
+.pipe-obs .is-slow {
+  --hue: var(--warn);
+}
+.pipe-obs .is-error {
+  --hue: var(--crit);
+}
+:is(.pipe-traces button, .pipe-spans li) > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(.pipe-traces button, .pipe-spans li) > span:first-child b {
+  color: var(--foreground);
+  font-weight: 600;
+}
+:is(.pipe-traces button, .pipe-spans li) > span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pipe-obs :is(.is-slow, .is-error) > span:last-child {
+  color: var(--hue);
+}
+:is(.pipe-traces, .pipe-spans) i {
+  position: relative;
+  height: 8px;
+  background: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
+}
+:is(.pipe-traces, .pipe-spans) i b {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  min-width: 2px;
+  background: var(--hue);
+}
+
+.pipe-edge.is-pull:not(.is-on) {
+  stroke-dasharray: 6 4;
+}
+
+@media (max-width: 959px) {
+  .pipe-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .pipe-feed {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .pipe-label {
+    font-size: 0.8rem;
+  }
+
+  .pipe-detail.is-open {
+    min-height: 14rem;
+  }
+
+  .pipe-monitor-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .pipe-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pipe-controls {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .pipe-volume button {
+    padding-inline: 0.6rem;
+  }
+
+  .pipe-detail-head {
+    flex-wrap: wrap;
+  }
+
+  .pipe-logs li {
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    white-space: normal;
+  }
+  .pipe-logs b,
+  .pipe-log-src {
+    width: auto;
+  }
+  .pipe-log-text {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .pipe-logs button {
+    margin-left: auto;
+  }
+}
+
+@keyframes pipe-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes pipe-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes pipe-spin {
+  from {
+    transform: rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(300deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pipe-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pipe-flow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+@keyframes pipe-alarm {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--level) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@keyframes pipe-rush {
+  to {
+    stroke-dashoffset: -16;
+  }
+}

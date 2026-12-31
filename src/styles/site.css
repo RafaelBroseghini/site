@@ -1,0 +1,328 @@
+html {
+  background: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  font-family: var(--font-app), monospace;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+.display {
+  font-family: var(--font-display), monospace;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.site-mark {
+  font-family: var(--font-display), monospace;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.site-mark:hover,
+.site-mark:focus-visible {
+  rotate: 6deg;
+}
+
+.app-layout-wide {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.plate {
+  position: relative;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 18px 40px var(--shadow);
+}
+
+/* The pipeline animates by default for everyone; the pause button stops it. */
+@media (prefers-reduced-motion: reduce) {
+  *:where(:not(.pipe, .pipe *, .peek-flow *)),
+  *:where(:not(.pipe, .pipe *, .peek-flow *))::before,
+  *:where(:not(.pipe, .pipe *, .peek-flow *))::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.88rem;
+}
+
+.chip[aria-pressed="true"],
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  rotate: 6deg;
+}
+
+.post-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-card {
+  margin: 1.75rem 0;
+}
+
+/* Keep the first post in each month aligned with its month label. */
+.archive-posts .post-card:first-child {
+  margin-top: 1.5rem;
+}
+
+.archive-posts .post-card:last-child {
+  margin-bottom: 1.5rem;
+}
+
+.post-card-title {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.post-card-title:hover,
+.post-card-title:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+}
+
+.post-card-title:focus-visible {
+  text-decoration: none;
+}
+
+.post-card-title h2,
+.post-card-title h3 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.post-card-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+  color: var(--muted-foreground);
+}
+
+.post-card-date svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
+
+.post-card-date time {
+  font-size: 0.875rem;
+}
+
+.post-card p {
+  margin: 0.15rem 0 0;
+  color: var(--foreground);
+}
+
+.interest-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 18%, var(--border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 0.38rem 0.7rem 0.38rem 0.5rem;
+  color: var(--foreground);
+  font-size: 0.84rem;
+  line-height: 1;
+}
+
+.interest-chip:hover {
+  rotate: 6deg;
+}
+
+.interest-chip svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--accent);
+}
+
+.tag-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tag-list a:hover,
+.tag-list a:focus-visible {
+  color: var(--accent);
+}
+
+.tag-list .count {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.palette-root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 1rem 1rem;
+  background: rgb(6 7 10 / 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.palette-panel {
+  width: min(38rem, 100%);
+  overflow: hidden;
+}
+
+.palette-panel input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  padding: 0.95rem 1rem;
+  font: inherit;
+  outline: none;
+}
+
+.palette-list {
+  max-height: min(24rem, 55vh);
+  overflow: auto;
+  padding: 0.4rem;
+}
+
+.palette-item {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+  text-align: left;
+}
+
+.palette-item[aria-selected="true"],
+.palette-item:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.palette-item small {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.palette-empty {
+  padding: 1.2rem;
+  color: var(--muted-foreground);
+}
+
+.kbd {
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.post-pagination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.post-pagination-btn {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.post-pagination-prev {
+  justify-self: start;
+}
+
+.post-pagination-next {
+  justify-self: end;
+}
+
+.post-pagination-btn:hover:not(:disabled),
+.post-pagination-btn:focus-visible:not(:disabled) {
+  color: var(--accent);
+}
+
+.post-pagination-btn:disabled {
+  color: var(--muted-foreground);
+  cursor: default;
+  opacity: 0.45;
+}
+
+.post-pagination-status {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

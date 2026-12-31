@@ -1,6 +1,6 @@
 ---
-title: "Raspberry Pi Homelab - Part 1 - ArgoCD"
-description: "managing continuous delivery with ArgoCD & k3s"
+title: "Running Kubernetes on a Raspberry Pi with Argo CD"
+description: "K3s and GitOps on a Pi 5"
 pubDatetime: 2025-02-16T00:00:00-06:00
 tags:
   - homelab
@@ -18,7 +18,7 @@ It's been going pretty well, but I wanted to minimize the amount of manual inter
 
 The ultimate goal is to get the cluster up and running on my Raspberry Pi and be able to **securely** access it not only from my home network but also **anywhere in the world** (thanks to [Tailscale](https://tailscale.com)! - more on it on another post).
 
-![One Node Home Server - Raspberry Pi 5](/img/raspi.jpeg)
+![One Node Home Server - Raspberry Pi 5](../../assets/images/posts/raspi.jpeg)
 
 *One Node Home Server - Raspberry Pi 5*
 
@@ -141,7 +141,7 @@ We would add the `Application` yaml under the correct path in the `apps` folder 
 
 Now head over to the ArgoCD UI `/argocd` path, and hard refresh your `root` application. You should see the `argocd` application show up and auto sync.
 
-![ArgoCD managing ArgoCD :-)](/img/argo.png)
+![ArgoCD managing ArgoCD :-)](../../assets/images/posts/argo.png)
 
 *ArgoCD managing ArgoCD :-)*
 

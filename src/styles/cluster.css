@@ -1,0 +1,466 @@
+.cv {
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--level, var(--accent));
+  border-radius: 14px;
+  background: var(--background);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.cv.alert-warn,
+.cv-banner.alert-warn,
+.cv .is-warn {
+  --level: var(--warn);
+}
+.cv.alert-crit,
+.cv-banner.alert-crit,
+.cv .is-crit {
+  --level: var(--crit);
+}
+.cv .is-ready {
+  --level: var(--h2);
+}
+.cv .is-starting {
+  --level: var(--accent);
+}
+.cv .is-leaving,
+.cv .is-info {
+  --level: var(--muted-foreground);
+}
+
+.cv h3,
+.cv h4,
+.cv p,
+.cv dl,
+.cv dd {
+  margin: 0;
+}
+
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.cv h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display), monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.cv h3 svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cv-health {
+  margin-left: auto;
+  color: var(--level);
+  font-weight: 600;
+}
+
+.cv .cv-banner {
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--level) 12%, transparent);
+  color: var(--level);
+  font-weight: 600;
+}
+
+.cv .cv-stats {
+  display: grid;
+  grid-template-columns: repeat(5, auto) minmax(9rem, 1fr);
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0;
+  padding: 0.8rem 0;
+  border-block: 1px solid var(--pipe-line);
+}
+
+.cv dt {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+.cv-stats dd {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-stats small {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cv-meters dd {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 20rem;
+  margin-left: auto;
+}
+
+.cv-meter {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr 2.4rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-meter span:last-child {
+  text-align: right;
+}
+
+.cv-meter i,
+.cv-progress {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--muted-foreground) 15%, transparent);
+}
+
+.cv-meter b,
+.cv-progress b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--h0);
+  transition: width 400ms ease;
+}
+
+.cv-meter b:is(.is-warn, .is-crit) {
+  background: var(--level);
+}
+
+.cv-progress b {
+  background: var(--accent);
+}
+
+.cv-body {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) 14rem;
+  gap: 1.25rem;
+  align-items: start;
+  min-height: 24rem;
+}
+
+.cv h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cv-main h4 code {
+  color: var(--foreground);
+  font-size: 0.95rem;
+}
+
+.cv-main h4 span {
+  font-weight: 400;
+}
+
+.cv-group + .cv-group {
+  margin-top: 1rem;
+}
+
+.cv-ns {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.cv-ns:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
+}
+
+.cv-ns[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--hue) 15%, transparent);
+  font-weight: 600;
+}
+
+.cv-ns small {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-ns span.is-crit {
+  color: var(--crit);
+}
+
+.cv-ns span.is-starting {
+  color: var(--accent);
+}
+
+.cv-pod.is-starting {
+  animation: cv-pulse 800ms ease-in-out infinite alternate;
+}
+
+.cv .cv-workloads {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cv-workload {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--pipe-line);
+  border-radius: 4px;
+}
+
+.cv-workload-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+
+.cv-workload-head strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.cv-workload-head code {
+  color: var(--hue);
+}
+
+.cv-state {
+  color: var(--level);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cv-workload-head .cv-state {
+  margin-left: auto;
+}
+
+.cv .cv-role {
+  margin-top: -0.4rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.cv-pods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cv-pod {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--level) 45%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--level) 12%, transparent);
+  color: var(--level);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  animation: pipe-pop 400ms ease-out both;
+}
+
+.cv-pod.is-ready {
+  border-color: color-mix(in srgb, var(--hue) 40%, transparent);
+  background: color-mix(in srgb, var(--hue) 12%, transparent);
+  color: var(--foreground);
+}
+
+.cv-pod.is-leaving {
+  border-style: dashed;
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.cv-pod[aria-pressed="true"] {
+  outline: 1.5px solid var(--foreground);
+  outline-offset: 1px;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-actions button {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--pipe-line);
+  border-radius: 4px;
+  color: var(--foreground);
+  font-size: 0.78rem;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.cv-actions button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cv-actions button.is-danger:hover:not(:disabled) {
+  border-color: var(--crit);
+  color: var(--crit);
+}
+
+.cv-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cv-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-scale button {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.cv-inspect {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--muted-foreground) 9%, transparent);
+}
+
+.cv-inspect > code {
+  overflow-wrap: anywhere;
+}
+
+.cv-inspect dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.cv .cv-events ol {
+  display: grid;
+  gap: 0.25rem;
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.cv-event {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--level);
+  border-radius: 0 6px 6px 0;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  text-align: left;
+  animation: pipe-in 300ms ease-out;
+}
+
+.cv-event:is(.is-warn, .is-crit) {
+  background: color-mix(in srgb, var(--level) 10%, transparent);
+}
+
+.cv-event:hover {
+  background: color-mix(in srgb, var(--level) 18%, transparent);
+}
+
+.cv-event > span:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cv-event strong {
+  color: var(--level);
+  font-weight: 600;
+}
+
+.cv-event.is-info strong,
+.cv-event code {
+  color: var(--foreground);
+}
+
+.cv-event code {
+  font-size: 0.72rem;
+}
+
+.is-planet :is(.cv-event, .cv-pod.is-ready) {
+  animation: none;
+}
+
+.is-paused .cv-pod {
+  animation-play-state: paused;
+}
+
+@keyframes cv-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 959px) {
+  .cv .cv-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cv-meters dd {
+    margin-left: 0;
+  }
+  .cv-body {
+    grid-template-columns: 1fr;
+  }
+  .cv .cv-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .cv-ns {
+    border: 1px solid var(--pipe-line);
+  }
+}
+
+@media (max-width: 560px) {
+  .cv {
+    padding: 0.9rem;
+  }
+  .cv .cv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cv h3 {
+    order: -2;
+    font-size: 1.25rem;
+  }
+  .cv-close {
+    order: -1;
+    margin-left: auto;
+  }
+  .cv .cv-events ol {
+    max-height: 18rem;
+  }
+}

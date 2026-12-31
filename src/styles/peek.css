@@ -1,0 +1,342 @@
+.peek {
+  --pipe-line: color-mix(
+    in srgb,
+    var(--muted-foreground) 32%,
+    var(--background)
+  );
+  --hue: var(--accent);
+  --peek-bg: color-mix(in srgb, var(--muted-foreground) 5%, var(--background));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1rem 1.4rem 0.8rem;
+  border: 1px solid var(--pipe-line);
+  border-radius: 14px;
+  background: var(--peek-bg);
+  color: var(--foreground);
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.peek .pipe-glyph {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  fill: var(--hue);
+  stroke: var(--hue);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.peek .pipe-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 300ms ease;
+}
+
+.peek .pipe-circle svg {
+  width: 46%;
+  height: 46%;
+}
+
+.peek .pipe-stroke {
+  stroke-linejoin: round;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.peek:not(.is-open, .hero-peek):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.peek:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.peek-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.peek-kicker {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.peek-title {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.peek-sub {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.peek-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem 0.45rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.peek:hover .peek-action {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.peek-action svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.peek.is-open {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.peek.is-open .peek-kicker {
+  display: none;
+}
+
+.peek.is-open .peek-action {
+  padding-block: 0.3rem;
+  border-color: var(--pipe-line);
+  background: none;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+}
+
+.peek.is-open:hover .peek-action {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.peek.is-open .peek-action svg {
+  transform: rotate(180deg);
+}
+
+.peek-flow {
+  --peek-node: 2.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.peek-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 0.4rem;
+}
+
+.peek-rail {
+  position: absolute;
+  top: calc(var(--peek-node) / 2);
+  right: calc(var(--peek-node) / 2);
+  left: calc(var(--peek-node) / 2);
+  height: 1.5px;
+  translate: 0 -50%;
+  background: var(--pipe-line);
+}
+
+.peek-trail {
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--hue);
+  opacity: 0.6;
+  transform: scaleX(var(--lead));
+  transform-origin: left;
+}
+
+.peek-token {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lead) * 100%);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hue) 18%, var(--peek-bg));
+}
+
+.peek-token.is-other {
+  left: calc(var(--other) * 100%);
+  scale: 0.85;
+}
+
+.peek-token .pipe-glyph {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.peek-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: var(--peek-node);
+}
+
+.peek-node .pipe-circle {
+  height: var(--peek-node);
+}
+
+.peek-node {
+  color: var(--muted-foreground);
+  transition: color 200ms ease;
+}
+
+.peek-node .pipe-stroke {
+  stroke: currentColor;
+}
+
+.peek-node.is-lit {
+  color: var(--hue);
+}
+
+.peek-node.is-lit .pipe-circle {
+  border-color: var(--hue);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--hue) 20%, transparent);
+}
+
+.peek-label {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.peek-node.is-lit .peek-label {
+  color: var(--foreground);
+}
+
+.peek-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--pipe-line);
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.peek-status code {
+  color: var(--hue);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.peek-message {
+  overflow: hidden;
+  color: var(--foreground);
+  text-overflow: ellipsis;
+}
+
+.peek-body {
+  margin-top: 1.25rem;
+  animation: peek-reveal 300ms ease-out;
+}
+
+.peek-loading {
+  min-height: 60vh;
+  color: var(--muted-foreground);
+}
+
+@keyframes peek-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 639px) {
+  .peek:not(.is-open, .hero-peek) {
+    flex-direction: column-reverse;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .peek:not(.is-open) .peek-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .peek:not(.is-open) .peek-action {
+    min-height: 2.75rem;
+  }
+
+  .peek-title {
+    font-size: 1.25rem;
+  }
+
+  .peek-flow {
+    --peek-node: 2.25rem;
+  }
+
+  .peek-track {
+    margin-inline: 0;
+  }
+
+  .peek-label,
+  .peek-status {
+    display: none;
+  }
+}

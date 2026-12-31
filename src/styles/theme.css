@@ -8,6 +8,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --font-app: var(--font-google-sans-code);
+  --font-display: var(--font-google-sans-code);
+  --font-mono: var(--font-google-sans-code);
 }
 
 /* Light theme values */
@@ -20,6 +22,8 @@
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
   --border: #ece9e9;
+  --surface: #ffffff;
+  --shadow: rgb(40 39 40 / 0.08);
 }
 
 /* Dark theme values */
@@ -31,4 +35,6 @@
   --muted: #343f60;
   --muted-foreground: #afb9ca;
   --border: #ab4b08;
+  --surface: #1a1f2e;
+  --shadow: rgb(0 0 0 / 0.38);
 }
