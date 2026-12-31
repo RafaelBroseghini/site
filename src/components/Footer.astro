@@ -1,30 +1,40 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import IconRss from "@/assets/icons/IconRss.svg";
+import LinkButton from "./LinkButton.astro";
 import Socials from "./Socials.astro";
-import { useTranslations } from "@/i18n";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
 
-type Props = {
-  noMarginTop?: boolean;
-} & HTMLAttributes<"footer">;
+type Props = HTMLAttributes<"footer">;
 
-const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+const { class: className, ...attrs } = Astro.props;
 
-const t = useTranslations(Astro.currentLocale);
 const currentYear = new Date().getFullYear();
 ---
 
-<footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
-  {...attrs}
->
+<footer class:list={["app-layout mt-auto", className]} {...attrs}>
   <div
     class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
   >
-    <Socials />
+    <div class="flex flex-wrap items-center gap-1">
+      <Socials />
+      <LinkButton
+        href={getAssetPath("rss.xml")}
+        class="p-2 hover:rotate-6 sm:p-1"
+        title="RSS Feed"
+        target="_blank"
+      >
+        <IconRss
+          class="inline-block size-6 scale-125 stroke-current stroke-2 opacity-90 sm:scale-110"
+        />
+        <span class="sr-only">RSS Feed</span>
+      </LinkButton>
+    </div>
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
+      <span>{config.site.displayName}</span>
+      <span class="hidden sm:inline">&nbsp;·&nbsp;</span>
+      <span>{currentYear}</span>
     </div>
   </div>
 </footer>

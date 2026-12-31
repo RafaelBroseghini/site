@@ -1,6 +1,6 @@
 ---
-title: "Homelab - Part 2 - High Availability + Grafana & Prometheus"
-description: "HA + metrics & dashboards"
+title: "K3s almost melted my Pi"
+description: "SQLite ~= 100% CPU"
 pubDatetime: 2026-01-04T17:56:11-06:00
 tags:
   - homelab
@@ -37,7 +37,7 @@ Logically, I wanted this to be free of charge, so I did end up signing up for th
 
 After that, I set myself a $5-8/month budget and ended up getting a Hetzner server. Setup was straightforward. Installing Tailscale and k3s-agent was a breeze, and in less than 5 minutes I had another node in my cluster.
 
-![Hetzner](/img/hetzner.png)
+![Hetzner](../../assets/images/posts/hetzner.png)
 
 But after a little bit of toying with it, the VPS didn't cut it for me either. I simply want to have full control of the server. So I did bump up the budget a little bit :) and went shopping for a physical machine.
 
@@ -48,7 +48,7 @@ So then I went researching for an additional server: [r/homelab](https://www.red
 
 After a couple of hours I chose the: [HP EliteDesk 800 G2 Mini 35W Desktop i5-6500T@2.5GHz 16G DDR4 256G SSD WiFi](https://www.ebay.com/itm/326784734282) for $99.
 
-![HP EliteDesk 800](/img/server.png)
+![HP EliteDesk 800](../../assets/images/posts/server.png)
 
 Sure it's a little bit dated, but good enough as an additional server for my homelab. I also have never owned a mini PC, and thought they looked pretty cool!
 
@@ -76,6 +76,6 @@ ignoreDifferences:
 
 Finally, here's one of the pretty dashboards I get to look at now :)
 
-![Grafana Monitoring](/img/node.png)
+![Grafana Monitoring](../../assets/images/posts/node.png)
 
 Moral of the story: trying to host a new set of services might cause you to end up buying a new server. Cheers!

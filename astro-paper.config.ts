@@ -11,8 +11,11 @@ export default defineAstroPaperConfig({
     lang: "en",
     timezone: "America/Chicago",
     dir: "ltr",
+    displayName: "Rafa Broseghini",
+    role: "Senior Platform Engineer",
+    company: "Trimble",
     blurb:
-      "Hi, I'm Rafa — Senior Platform Engineer at Trimble. I write about homelab builds, cloud-native tooling, and side projects.",
+      "I write about stuff I'm interested in, side projects, cloud-native tooling, and anything else I'd want to share with the world.",
   },
   posts: {
     perPage: 5,

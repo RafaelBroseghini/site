@@ -2,10 +2,12 @@
 import { getEntry, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
+import { interests } from "@/data/interests";
 import config from "@/config";
+import "@/styles/typography.css";
 
 const about = await getEntry("pages", "about");
 
@@ -25,11 +27,40 @@ const { Content } = await render(about);
   canonicalURL={about.data.canonicalURL}
 >
   <Header />
-
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
+  <Main pageTitle={about.data.title}>
+    <div class="app-prose mt-6 max-w-2xl text-lg">
+      <Content />
+    </div>
+
+    <section class="mt-10" aria-labelledby="interests-heading">
+      <h2 id="interests-heading" class="text-2xl">Interests</h2>
+      <ul class="interest-row">
+        {
+          interests.map(interest => (
+            <li>
+              <span class="interest-chip">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  {interest.paths.map(d => (
+                    <path d={d} />
+                  ))}
+                </svg>
+                {interest.name}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </Main>
 
   <Footer />

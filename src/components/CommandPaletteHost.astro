@@ -1,0 +1,53 @@
+---
+import { getAssetPath } from "@/utils/withBase";
+
+const paletteEndpoint = getAssetPath("palette.json");
+---
+
+<div
+  id="command-palette-host"
+  data-endpoint={paletteEndpoint}
+  transition:persist="command-palette"
+>
+</div>
+
+<script>
+  const win = window as unknown as { __paletteBound?: boolean };
+  if (!win.__paletteBound) {
+    win.__paletteBound = true;
+    const getEndpoint = () =>
+      document.getElementById("command-palette-host")?.dataset.endpoint ??
+      "/palette.json";
+
+    const open = async (forceOpen: boolean) => {
+      const mod = await import("@/scripts/commandPalette");
+      await mod.togglePalette(getEndpoint(), forceOpen);
+    };
+
+    window.addEventListener("keydown", event => {
+      const meta = event.metaKey || event.ctrlKey;
+      if (meta && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        void open(false);
+      } else if (event.key === "Escape") {
+        if (document.querySelector(".palette-root")) {
+          void import("@/scripts/commandPalette").then(m => m.closePalette());
+        }
+      }
+    });
+
+    document.addEventListener("click", event => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("[data-open-palette]")) {
+        event.preventDefault();
+        void open(true);
+      }
+    });
+
+    document.addEventListener("astro:before-swap", () => {
+      if (document.querySelector(".palette-root")) {
+        void import("@/scripts/commandPalette").then(m => m.closePalette());
+      }
+    });
+  }
+</script>

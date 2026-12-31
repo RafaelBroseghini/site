@@ -1,0 +1,265 @@
+---
+import type { PostCardData } from "@/utils/getPostCards";
+
+type Props = {
+  posts: PostCardData[];
+  /** Omit to show a static list without filters or pagination. */
+  tags?: { tag: string; tagName: string }[];
+  initialTag?: string;
+  pageSize?: number;
+};
+
+const { posts, tags, initialTag = "all", pageSize = Infinity } = Astro.props;
+const interactive = Boolean(tags) || posts.length > pageSize;
+
+const initialVisible =
+  initialTag === "all"
+    ? posts
+    : posts.filter(post => post.tags.includes(initialTag));
+const initialPageCount = Math.max(
+  1,
+  Math.ceil(initialVisible.length / pageSize)
+);
+const visibleSet = new Set(initialVisible.slice(0, pageSize).map(p => p.id));
+---
+
+<div
+  class="post-board"
+  data-post-board={interactive ? "true" : undefined}
+  data-initial-tag={initialTag}
+  data-page-size={Number.isFinite(pageSize) ? String(pageSize) : undefined}
+>
+  {
+    tags && (
+      <div class="chip-row" role="toolbar" aria-label="Filter posts by tag">
+        {[{ tag: "all", tagName: "All" }, ...tags].map(({ tag, tagName }) => (
+          <button
+            type="button"
+            class="chip"
+            data-tag-chip={tag}
+            aria-pressed={initialTag === tag ? "true" : "false"}
+          >
+            {tagName}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <p
+    class="text-muted-foreground"
+    data-empty
+    hidden={initialVisible.length > 0}
+  >
+    No posts with that tag.
+  </p>
+
+  <svg class="hidden" aria-hidden="true">
+    <symbol
+      id="post-card-cal"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"
+      ></path>
+      <path d="M16 3v4"></path>
+      <path d="M8 3v4"></path>
+      <path d="M4 11h16"></path>
+      <path d="M7 14h.013"></path>
+      <path d="M10.01 14h.005"></path>
+      <path d="M13.01 14h.005"></path>
+      <path d="M16.015 14h.005"></path>
+      <path d="M13.015 17h.005"></path>
+      <path d="M7.01 17h.005"></path>
+      <path d="M10.01 17h.005"></path>
+    </symbol>
+  </svg>
+
+  <ul class="post-cards" hidden={initialVisible.length === 0}>
+    {
+      posts.map(post => (
+        <li
+          class="post-card"
+          data-post-tags={interactive ? post.tags.join(",") : undefined}
+          hidden={interactive ? !visibleSet.has(post.id) : undefined}
+        >
+          <a class="post-card-title" href={post.href}>
+            <h3>{post.title}</h3>
+          </a>
+          <div class="post-card-date">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <use href="#post-card-cal" />
+            </svg>
+            <time datetime={post.datetime}>{post.dateLabel}</time>
+          </div>
+          <p>{post.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    interactive && Number.isFinite(pageSize) && (
+      <nav
+        class="post-pagination"
+        aria-label="Pagination Navigation"
+        data-pagination
+        hidden={initialPageCount <= 1}
+      >
+        <button
+          type="button"
+          class="post-pagination-btn post-pagination-prev"
+          data-prev
+          disabled
+          aria-label="Go to previous page"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="inline-block shrink-0 rtl:rotate-180"
+          >
+            <path d="M5 12h14" />
+            <path d="M5 12l6 6" />
+            <path d="M5 12l6-6" />
+          </svg>
+          Previous
+        </button>
+        <span class="post-pagination-status" data-status>
+          Page 1 of {initialPageCount}
+        </span>
+        <button
+          type="button"
+          class="post-pagination-btn post-pagination-next"
+          data-next
+          disabled={initialPageCount <= 1}
+          aria-label="Go to next page"
+        >
+          Next
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="inline-block shrink-0 rtl:rotate-180"
+          >
+            <path d="M5 12h14" />
+            <path d="M13 18l6-6" />
+            <path d="M13 6l6 6" />
+          </svg>
+        </button>
+      </nav>
+    )
+  }
+</div>
+
+<script>
+  function initBoards() {
+    document
+      .querySelectorAll<HTMLElement>("[data-post-board]")
+      .forEach(root => {
+        if (root.dataset.ready === "1") return;
+        root.dataset.ready = "1";
+
+        let active = root.dataset.initialTag || "all";
+        let page = 1;
+        const pageSize = root.dataset.pageSize
+          ? Number(root.dataset.pageSize)
+          : Infinity;
+
+        const chips = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-tag-chip]")
+        );
+        const list = root.querySelector<HTMLElement>(".post-cards");
+        const cards = Array.from(
+          root.querySelectorAll<HTMLElement>(".post-card")
+        );
+        const emptyEl = root.querySelector<HTMLElement>("[data-empty]");
+        const nav = root.querySelector<HTMLElement>("[data-pagination]");
+        const prevBtn = root.querySelector<HTMLButtonElement>("[data-prev]");
+        const nextBtn = root.querySelector<HTMLButtonElement>("[data-next]");
+        const statusEl = root.querySelector<HTMLElement>("[data-status]");
+
+        const render = (scroll = false) => {
+          const matching = cards.filter(card => {
+            if (active === "all") return true;
+            const tags = (card.dataset.postTags || "").split(",");
+            return tags.includes(active);
+          });
+
+          const pageCount = Math.max(1, Math.ceil(matching.length / pageSize));
+          if (page > pageCount) page = pageCount;
+
+          const start = (page - 1) * pageSize;
+          const end = page * pageSize;
+          const shown = new Set(matching.slice(start, end));
+
+          cards.forEach(card => {
+            card.hidden = !shown.has(card);
+          });
+
+          if (list) list.hidden = matching.length === 0;
+          if (emptyEl) emptyEl.hidden = matching.length > 0;
+
+          chips.forEach(chip => {
+            chip.setAttribute(
+              "aria-pressed",
+              chip.dataset.tagChip === active ? "true" : "false"
+            );
+          });
+
+          if (nav) {
+            nav.hidden = pageCount <= 1;
+            if (prevBtn) prevBtn.disabled = page <= 1;
+            if (nextBtn) nextBtn.disabled = page >= pageCount;
+            if (statusEl) {
+              statusEl.textContent = `Page ${page} of ${pageCount}`;
+            }
+          }
+
+          if (scroll) {
+            root.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+
+        chips.forEach(chip => {
+          chip.addEventListener("click", () => {
+            active = chip.dataset.tagChip || "all";
+            page = 1;
+            render(false);
+          });
+        });
+
+        prevBtn?.addEventListener("click", () => {
+          if (page > 1) {
+            page -= 1;
+            render(true);
+          }
+        });
+
+        nextBtn?.addEventListener("click", () => {
+          page += 1;
+          render(true);
+        });
+      });
+  }
+
+  initBoards();
+  document.addEventListener("astro:page-load", initBoards);
+</script>

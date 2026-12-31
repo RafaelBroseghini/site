@@ -1,28 +1,66 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import PostBoard from "@/components/PostBoard.astro";
+import HeroBadge from "@/components/HeroBadge.astro";
+import PipelineHost from "@/components/react/PipelineHost";
+import {
+  ARGO,
+  CI,
+  KUBERNETES,
+  LLMS,
+  POLICY,
+  REGISTRY,
+  TERRAFORM,
+  nodes,
+} from "@/data/nodes";
+import { PROD } from "@/data/pipeline";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { toPostCards } from "@/utils/getPostCards";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-
-const { socials, posts: postsConfig } = config;
+import "@/styles/hero.css";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const cards = toPostCards(sortedPosts.slice(0, config.posts.perIndex), locale);
+const { displayName: name, role, company } = config.site;
 const homePath = getRelativeLocaleUrl(locale, "");
+const bodyId = "hero-platform-body";
+
+const skillPillars: {
+  label: string;
+  target: string;
+  icon: string;
+  stroke?: boolean;
+}[] = [
+  { label: "Agentic Engineering", target: LLMS, icon: nodes[LLMS].path },
+  { label: "Kubernetes", target: PROD, icon: nodes[KUBERNETES].path },
+  { label: "GitOps", target: ARGO, icon: nodes[ARGO].path },
+  { label: "IaC", target: TERRAFORM, icon: nodes[TERRAFORM].path },
+  { label: "CI/CD", target: CI, icon: nodes[CI].path, stroke: true },
+  { label: "Observability", target: "monitor", icon: nodes.prometheus.path },
+  {
+    label: "Security & Policy",
+    target: POLICY,
+    icon: nodes[POLICY].path,
+    stroke: true,
+  },
+  {
+    label: "Containers & Supply Chain",
+    target: REGISTRY,
+    icon: nodes[REGISTRY].path,
+    stroke: true,
+  },
+];
 ---
 
 <Layout>
@@ -33,83 +71,215 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Rafa Broseghini
-      </h1>
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+    <section id="hero" class="pb-4" data-hero-platform>
+      <div class="hero-grid" data-hero-grid>
+        <div class="hero-main">
+          <div>
+            <h1 class="hero-name">{name}</h1>
+            <p class="sr-only">
+              {role} at {company}
+            </p>
+            <p class="hero-blurb">{config.site.blurb}</p>
+          </div>
 
-      {config.site.blurb && <p>{config.site.blurb}</p>}
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
+          <div class="hero-craft">
+            <div class="hero-craft-head">
+              <p class="hero-craft-kicker">Craft &amp; focus</p>
+              <button
+                type="button"
+                class="hero-craft-toggle"
+                data-hero-open
+                aria-expanded="false"
+                aria-controls={bodyId}
+                aria-label="Open interactive architecture"
+                title="Interactive architecture"
+              >
+                <span class="hero-craft-dot" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2.2"></circle>
+                  <circle cx="19" cy="6" r="2.2"></circle>
+                  <circle cx="19" cy="18" r="2.2"></circle>
+                  <path d="M7.2 11.2 16.8 6.8M7.2 12.8l9.6 4.4"></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="hero-craft-toggle is-open"
+                data-hero-close
+                aria-expanded="true"
+                aria-controls={bodyId}
+                aria-label="Close interactive architecture"
+                title="Close architecture"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
             </div>
-            <Socials />
+            <ul
+              class="hero-skill-row"
+              data-hero-skills
+              aria-label="Core engineering skills"
+            >
+              {
+                skillPillars.map(skill => (
+                  <li>
+                    <button
+                      type="button"
+                      class="hero-skill-chip"
+                      data-hero-skill={skill.target}
+                      aria-pressed="false"
+                      aria-controls={bodyId}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        class:list={[{ "is-stroke": skill.stroke }]}
+                      >
+                        <path d={skill.icon} />
+                      </svg>
+                      {skill.label}
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <HeroBadge {name} {role} {company} />
+      </div>
+
+      <div
+        id={bodyId}
+        class="peek-body hero-body"
+        data-hero-body
+        data-focus-host
+        hidden
+      >
+        <PipelineHost client:idle focusEvent="platform:focus" />
+      </div>
+    </section>
+
+    <section id="recent-posts" class="pt-12 pb-12">
+      <h2 class="mb-5 text-3xl">Posts</h2>
+      <PostBoard posts={cards} />
+      {
+        sortedPosts.length > config.posts.perIndex && (
+          <div class="mt-8 text-center">
+            <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+              {t.home.allPosts}
+              <IconArrowRight class="inline-block rtl:-rotate-180" />
+            </LinkButton>
           </div>
         )
       }
     </section>
-
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
   </main>
   <Footer />
 </Layout>
+
+<script is:inline>
+  (function () {
+    if (window.__heroPlatformDelegated) return;
+    window.__heroPlatformDelegated = true;
+
+    function getParts(section) {
+      return {
+        grid: section.querySelector("[data-hero-grid]"),
+        openBtn: section.querySelector("[data-hero-open]"),
+        closeBtn: section.querySelector("[data-hero-close]"),
+        skillsRow: section.querySelector("[data-hero-skills]"),
+        body: section.querySelector("[data-hero-body]"),
+        skillBtns: Array.from(section.querySelectorAll("[data-hero-skill]")),
+      };
+    }
+
+    function syncChips(section, open, activeFocus) {
+      const { skillBtns } = getParts(section);
+      skillBtns.forEach(function (btn) {
+        btn.setAttribute(
+          "aria-pressed",
+          String(open && btn.dataset.heroSkill === activeFocus)
+        );
+      });
+    }
+
+    function dispatchFocus(section, open, target) {
+      const { body } = getParts(section);
+      if (!body) return;
+      section.dataset.activeFocus = target || "";
+      body.dataset.focus = target || "";
+      syncChips(section, open, target);
+      window.dispatchEvent(
+        new CustomEvent("platform:focus", { detail: { focus: target } })
+      );
+    }
+
+    function setOpen(section, next, focusTarget, moveFocus) {
+      const { grid, openBtn, closeBtn, skillsRow, body } = getParts(section);
+      if (!grid || !openBtn || !closeBtn || !body) return;
+      section.dataset.open = next ? "1" : "0";
+      grid.classList.toggle("is-expanded", next);
+      openBtn.hidden = next;
+      openBtn.setAttribute("aria-expanded", String(next));
+      closeBtn.hidden = !next;
+      closeBtn.setAttribute("aria-expanded", String(next));
+      if (skillsRow) skillsRow.hidden = next;
+      body.hidden = !next;
+      if (next) {
+        body.dataset.platformOpen = "1";
+        dispatchFocus(section, true, focusTarget || null);
+        window.dispatchEvent(new CustomEvent("platform:open"));
+        if (moveFocus) closeBtn.focus({ preventScroll: true });
+      } else {
+        dispatchFocus(section, false, null);
+        if (moveFocus) openBtn.focus();
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const section = target.closest("[data-hero-platform]");
+      if (!section) return;
+
+      if (target.closest("[data-hero-open]")) {
+        setOpen(section, true, null, true);
+        return;
+      }
+      if (target.closest("[data-hero-close]")) {
+        setOpen(section, false, null, true);
+        return;
+      }
+      const skillBtn = target.closest("[data-hero-skill]");
+      if (skillBtn instanceof HTMLElement) {
+        const focusTarget = skillBtn.dataset.heroSkill || null;
+        const isOpen = section.dataset.open === "1";
+        const currentFocus = section.dataset.activeFocus || null;
+        if (!isOpen) {
+          setOpen(section, true, focusTarget, false);
+        } else if (currentFocus === focusTarget) {
+          dispatchFocus(section, true, null);
+        } else {
+          dispatchFocus(section, true, focusTarget);
+        }
+      }
+    });
+
+    window.addEventListener("platform:focus:clear", function () {
+      document
+        .querySelectorAll("[data-hero-platform]")
+        .forEach(function (section) {
+          const body = section.querySelector("[data-hero-body]");
+          section.dataset.activeFocus = "";
+          if (body) body.dataset.focus = "";
+          syncChips(section, section.dataset.open === "1", null);
+        });
+    });
+  })();
+</script>
 
 <script>
   document.addEventListener("astro:page-load", () => {

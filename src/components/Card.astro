@@ -4,28 +4,22 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 
-type Props = {
-  variant?: "h2" | "h3";
-} & CollectionEntry<"posts">;
+type Props = CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const { id, data, filePath } = Astro.props;
 
 const { title, description, ...props } = data;
 ---
 
-<li class="my-6">
+<li class="post-card">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    class="post-card-title"
   >
-    <Heading transition:name={toTransitionName(title)}>
+    <h2 transition:name={toTransitionName(title)}>
       {title}
-    </Heading>
+    </h2>
   </a>
-  <Datetime {...props} />
+  <Datetime {...props} class="post-card-date" />
   <p>{description}</p>
 </li>

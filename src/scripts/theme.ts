@@ -26,9 +26,8 @@ function reflect(): void {
   root?.classList.toggle("dark", themeValue === DARK);
   document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
 
-  // Fill <meta name="theme-color"> with the computed background colour so
-  // Android's browser chrome matches the page background.
-  const bg = window.getComputedStyle(document.body).backgroundColor;
+  // Fill <meta name="theme-color"> without triggering a forced style reflow.
+  const bg = themeValue === DARK ? "#12151f" : "#fdfdfd";
   document
     .querySelector("meta[name='theme-color']")
     ?.setAttribute("content", bg);
