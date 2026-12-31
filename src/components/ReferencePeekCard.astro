@@ -1,0 +1,87 @@
+---
+import PipelinePeek from "./PipelinePeek.astro";
+import PipelineHost from "./react/PipelineHost";
+
+const id = "about-reference-sandbox";
+---
+
+<div data-reference-card>
+  <button
+    type="button"
+    class="peek"
+    data-reference-toggle
+    aria-expanded="false"
+    aria-controls={`${id}-body`}
+    aria-labelledby={`${id}-title ${id}-action`}
+    aria-describedby={`${id}-sub`}
+  >
+    <span class="peek-head">
+      <span class="peek-copy">
+        <span class="peek-kicker">Interactive demo · Reference stack</span>
+        <span id={`${id}-title`} class="peek-title display">
+          Reference architecture
+        </span>
+        <span id={`${id}-sub`} class="peek-sub" data-reference-sub>
+          A simulated path to production — push code, break a pod, or
+          stress-test traffic.
+        </span>
+      </span>
+      <span id={`${id}-action`} class="peek-action">
+        <span data-reference-action-label>Launch sandbox</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </span>
+    </span>
+    <span data-reference-peek>
+      <PipelinePeek />
+    </span>
+  </button>
+  <div id={`${id}-body`} class="peek-body" data-reference-body hidden>
+    <PipelineHost client:idle />
+  </div>
+</div>
+
+<script>
+  function initReferenceCards() {
+    document
+      .querySelectorAll<HTMLElement>("[data-reference-card]")
+      .forEach(card => {
+        if (card.dataset.ready === "1") return;
+        card.dataset.ready = "1";
+
+        const btn = card.querySelector<HTMLButtonElement>(
+          "[data-reference-toggle]"
+        );
+        const body = card.querySelector<HTMLElement>("[data-reference-body]");
+        const peek = card.querySelector<HTMLElement>("[data-reference-peek]");
+        const sub = card.querySelector<HTMLElement>("[data-reference-sub]");
+        const label = card.querySelector<HTMLElement>(
+          "[data-reference-action-label]"
+        );
+        if (!btn || !body) return;
+
+        let open = false;
+        btn.addEventListener("click", () => {
+          open = !open;
+          btn.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", String(open));
+          if (open) {
+            btn.removeAttribute("aria-describedby");
+            window.dispatchEvent(new CustomEvent("about-platform:open"));
+          } else if (sub?.id) {
+            btn.setAttribute("aria-describedby", sub.id);
+          }
+          if (peek) peek.hidden = open;
+          if (sub) sub.hidden = open;
+          if (label) {
+            label.textContent = open ? "Collapse" : "Launch sandbox";
+          }
+          body.hidden = !open;
+        });
+      });
+  }
+
+  initReferenceCards();
+  document.addEventListener("astro:page-load", initReferenceCards);
+</script>
